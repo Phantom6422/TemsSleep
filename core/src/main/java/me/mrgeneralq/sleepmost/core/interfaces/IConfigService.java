@@ -7,8 +7,6 @@ import java.util.Set;
 public interface IConfigService {
 
     int getResetTime();
-    boolean updateCheckerEnabled();
-    String getUpdateCheckerRepository();
     Set<World> getEnabledWorlds();
     boolean debugModeEnabled();
 

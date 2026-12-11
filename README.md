@@ -13,8 +13,8 @@ per-world flags, and GSit/PlaceholderAPI/SuperVanish/Essentials hooks.
 Place `TemsSleep-<version>.jar` in `plugins/`, start the server, and edit
 `plugins/TemsSleep/config.yml` and `messages.yml`.
 
-Release jars and notes are kept locally and are not published on GitHub. Version history is in
-[CHANGELOGS.md](CHANGELOGS.md). The GitHub update checker is disabled by default.
+Release jars and notes are kept locally and are not published or tracked on GitHub. Version history is in
+[CHANGELOGS.md](CHANGELOGS.md).
 
 ## Platforms
 
@@ -33,7 +33,7 @@ The main command is `/temssleep` with aliases `/ts`, `/sleepmost` and `/sm`.
 | `/ts enable` / `/ts disable` | Enable or disable TemsSleep in your world |
 | `/ts setflag <flag> <value>` | Change a sleep flag |
 | `/ts info [page]` | Show your world's flags |
-| `/ts version` | Show the installed and latest version |
+| `/ts version` | Show the installed version |
 | `/ts reset` | Reset all flags in your world |
 | `/ts setops` | Enable one-player sleep |
 | `/ts bed` | Teleport to your bed spawn |

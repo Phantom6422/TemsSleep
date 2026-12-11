@@ -15,8 +15,6 @@ public class Bootstrapper {
     private ConfigMessageMapper configMessageMapper;
     private ICooldownService cooldownService;
     private ICooldownRepository cooldownRepository;
-    private IUpdateService updateService;
-    private IUpdateRepository updateRepository;
     private IFlagsRepository flagsRepository;
     private IFlagService flagService;
     private IConfigService configService;
@@ -65,9 +63,6 @@ public class Bootstrapper {
 
         this.messageService = new MessageService(configRepository, new MessageRepository(), flagsRepository);
 
-        this.updateRepository = new UpdateRepository(configService.getUpdateCheckerRepository());
-        this.updateService = new UpdateService(updateRepository, main, configService);
-
         this.cooldownRepository = new CooldownRepository();
         this.cooldownService = new CooldownService(cooldownRepository, configRepository);
 
@@ -112,8 +107,6 @@ public class Bootstrapper {
         instance.insomniaService = null;
         instance.flagsRepository = null;
         instance.messageService = null;
-        instance.updateRepository = null;
-        instance.updateService = null;
         instance.cooldownRepository = null;
         instance.cooldownService = null;
         instance.flagService = null;
@@ -147,14 +140,6 @@ public class Bootstrapper {
 
     public ISleepService getSleepService() {
         return sleepService;
-    }
-
-    public IUpdateService getUpdateService() {
-        return updateService;
-    }
-
-    public IUpdateRepository getUpdateRepository() {
-        return updateRepository;
     }
 
     public IConfigService getConfigService() {

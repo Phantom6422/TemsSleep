@@ -18,7 +18,6 @@ public class SleepmostCommand implements CommandExecutor, TabCompleter {
 
 	private final ISleepService sleepService;
 	private final IMessageService messageService;
-	private final IUpdateService updateService;
 	private final IFlagService flagService;
 	private final IFlagsRepository flagsRepository;
 	private final IConfigRepository configRepository;
@@ -34,7 +33,6 @@ public class SleepmostCommand implements CommandExecutor, TabCompleter {
 	public SleepmostCommand(
             ISleepService sleepService,
             IMessageService messageService,
-            IUpdateService updateService,
             IFlagService flagService,
             IFlagsRepository flagsRepository,
             IConfigRepository configRepository,
@@ -48,7 +46,6 @@ public class SleepmostCommand implements CommandExecutor, TabCompleter {
     ){
 		this.sleepService = sleepService;
 		this.messageService = messageService;
-		this.updateService = updateService;
 		this.flagService = flagService;
 		this.flagsRepository = flagsRepository;
 		this.configRepository = configRepository;
@@ -68,7 +65,7 @@ public class SleepmostCommand implements CommandExecutor, TabCompleter {
 		subCommands.put("disable", new DisableSubCommand(this.sleepService, this.messageService));
 		subCommands.put("setflag", new SetFlagCommand(this.sleepService, this.messageService, this.flagService, this.flagsRepository));
 		subCommands.put("info", new InfoSubCommand(this.sleepService, this.messageService, this.flagService, this.flagsRepository));
-		subCommands.put("version", new VersionSubCommand(this.updateService, this.messageService));
+		subCommands.put("version", new VersionSubCommand(this.messageService));
 		subCommands.put("reset", new ResetSubCommand(this.messageService, this.flagService));
 		subCommands.put("setops", new SetOnePlayerSleepCommand(this.sleepService, this.messageService,this.flagService, this.flagsRepository));
 		subCommands.put("bed", new BedSubCommand(this.sleepService,this.messageService));

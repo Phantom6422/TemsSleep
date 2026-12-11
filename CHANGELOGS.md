@@ -1,3 +1,10 @@
+Unreleased - Remove release tracking
+
+- Remove the GitHub update checker, update notifications and update permissions
+- Remove update-checker configuration
+- Keep releases and changelogs local
+- Remove release tags
+
 6.0.4 - Gradle build
 
 - Convert the build from Maven to Gradle with root, core and paper modules

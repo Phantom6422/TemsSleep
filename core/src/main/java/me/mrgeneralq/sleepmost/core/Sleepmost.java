@@ -97,7 +97,7 @@ public class Sleepmost extends JavaPlugin {
 		this.registerBossBars();
 
 		//init commands
-		SleepmostCommand sleepmostCommand = new SleepmostCommand(bootstrapper.getSleepService(), bootstrapper.getMessageService(), bootstrapper.getUpdateService(), bootstrapper.getFlagService(), bootstrapper.getFlagsRepository(), bootstrapper.getConfigRepository(), bootstrapper.getCooldownService(), bootstrapper.getBossBarService(), bootstrapper.getSleepMostWorldService(), bootstrapper.getSleepMostPlayerService(), bootstrapper.getInsomniaService(), bootstrapper.getDebugService(), bootstrapper.getHookService());
+		SleepmostCommand sleepmostCommand = new SleepmostCommand(bootstrapper.getSleepService(), bootstrapper.getMessageService(), bootstrapper.getFlagService(), bootstrapper.getFlagsRepository(), bootstrapper.getConfigRepository(), bootstrapper.getCooldownService(), bootstrapper.getBossBarService(), bootstrapper.getSleepMostWorldService(), bootstrapper.getSleepMostPlayerService(), bootstrapper.getInsomniaService(), bootstrapper.getDebugService(), bootstrapper.getHookService());
 		this.registerSleepmostCommand(sleepmostCommand);
 
 		PluginManager pm = Bukkit.getPluginManager();
@@ -106,7 +106,7 @@ public class Sleepmost extends JavaPlugin {
 		pm.registerEvents(new PlayerQuitEventListener(bootstrapper.getCooldownService(), bootstrapper.getSleepService(), bootstrapper.getBossBarService(), bootstrapper.getSleepMostPlayerService()), this);
 		pm.registerEvents(new EntityTargetLivingEntityEventListener(bootstrapper.getFlagsRepository(), bootstrapper.getSleepService()), this);
 		pm.registerEvents(new PlayerWorldChangeEventListener(bootstrapper.getSleepService(), bootstrapper.getMessageService(), bootstrapper.getBossBarService()), this);
-		pm.registerEvents(new PlayerJoinEventListener(this, bootstrapper.getUpdateService(), bootstrapper.getMessageService(), bootstrapper.getBossBarService(), bootstrapper.getSleepMostPlayerService()), this);
+		pm.registerEvents(new PlayerJoinEventListener(bootstrapper.getMessageService(), bootstrapper.getBossBarService(), bootstrapper.getSleepMostPlayerService()), this);
 		pm.registerEvents(new EntitySpawnEventListener(bootstrapper.getFlagsRepository()), this);
 
 		pm.registerEvents(new TimeSkipEventListener(bootstrapper.getSleepService()), this);
@@ -141,8 +141,6 @@ public class Sleepmost extends JavaPlugin {
 		runPlayerTasks();
 		runPreTimerTasks();
 		runTimers(bootstrapper.getSleepService(), bootstrapper.getSleepMostWorldService());
-
-		Bukkit.getScheduler().runTaskAsynchronously(this, () -> notifyIfNewUpdateExists(bootstrapper.getUpdateService()));
 	}
 
 	@Override
@@ -222,23 +220,6 @@ public class Sleepmost extends JavaPlugin {
 	private void runTimers(ISleepService sleepService, ISleepMostWorldService sleepMostWorldService){
 		this.heartbeat = new Heartbeat(sleepService, sleepMostWorldService, bootstrapper.getFlagsRepository());
 		this.heartbeat.runTaskTimer(this, 20,20);
-	}
-
-	private void notifyIfNewUpdateExists(IUpdateService updateService)
-	{
-		if (!isEnabled() || this.bootstrapper == null
-				|| !this.bootstrapper.getConfigService().updateCheckerEnabled()) {
-			return;
-		}
-		try {
-			if(updateService.hasUpdate()) {
-				getLogger().info("UPDATE FOUND: A newer version of TemsSleep is available to download!");
-			} else if ("unknown".equals(updateService.getCachedUpdateVersion())) {
-				getLogger().warning("Could not read the latest GitHub release. Make sure the update-checker repository is public: " + updateService.getUpdateUrl());
-			}
-		} catch (RuntimeException exception) {
-			getLogger().warning("Could not check for updates: " + exception.getMessage());
-		}
 	}
 
 	void registerBossBars(){

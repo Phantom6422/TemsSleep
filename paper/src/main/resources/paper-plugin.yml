@@ -55,7 +55,6 @@ permissions:
       temssleep.resetflag: true
       temssleep.debug: true
       temssleep.notify: true
-      temssleep.alerts.update: true
   temssleep.help:
     description: Allows viewing the TemsSleep help menu.
     default: op
@@ -106,9 +105,6 @@ permissions:
     default: op
   temssleep.notify:
     description: Allows receiving world-disabled notifications.
-    default: op
-  temssleep.alerts.update:
-    description: Allows receiving update notifications.
     default: op
   temssleep.exempt:
     description: Exempts a player from the sleep count.
