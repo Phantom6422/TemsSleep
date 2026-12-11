@@ -30,7 +30,7 @@ public class ConfigService implements IConfigService {
 
     @Override
     public boolean updateCheckerEnabled() {
-        return main.getConfig().getBoolean("update-checker-enabled", true);
+        return main.getConfig().getBoolean("update-checker-enabled", false);
     }
 
     @Override

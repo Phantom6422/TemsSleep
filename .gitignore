@@ -73,5 +73,8 @@ $RECYCLE.BIN/
 hs_err_pid*
 target/
 
+# Local release artifacts
+releases/
+
 # Local AI agent instructions (not part of the repository)
 AGENT.md

@@ -10,10 +10,10 @@
 
 
 # WARNING: SUPPORT IS ONLY GIVEN TO THE LATEST VERSION
-# The update checker reads the latest GitHub release tag (e.g. v5.9.0).
-# The repository must be PUBLIC: private repositories cannot be read by the
-# plugin without credentials. Set this to owner/repo for your public repo.
-update-checker-enabled: true
+# Releases are kept locally, not on GitHub, so the GitHub update checker is
+# disabled by default. If you host releases elsewhere, enable it and set the
+# repository to a public owner/repo.
+update-checker-enabled: false
 update-checker-github-repository: "Phantom6422/TemsSleep"
 
 # specify the speed/ticks for the animation
